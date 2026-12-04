@@ -1,0 +1,163 @@
+diff --git a/punam-portfolio-nextjs/app/globals.css b/punam-portfolio-nextjs/app/globals.css
+index 6cdf8e4..b2dbc7f 100644
+--- a/punam-portfolio-nextjs/app/globals.css
++++ b/punam-portfolio-nextjs/app/globals.css
+@@ -1,4 +1,4 @@
+-:root{--bg:#F6F1E6;--paper:#FCF9F3;--oat:#E5E9D3;--ink:#2B1D15;--soft:#5C4A3D;--walnut:#4B3225;--accent:#4F6339;--matcha:#8DA26B;--line:#DDD2BB;--on:#FBF7EF;
++:root{--bg:#E8EFD8;--paper:#F7F9EF;--oat:#D6E0BF;--ink:#2B1D15;--soft:#5C4A3D;--walnut:#4B3225;--accent:#4F6339;--matcha:#8DA26B;--line:#C5D1AB;--on:#FBF7EF;
+ --d:'Bricolage Grotesque','Trebuchet MS',sans-serif;--b:'Hanken Grotesk','Segoe UI',system-ui,sans-serif}
+ @media(prefers-color-scheme:dark){:root{--bg:#1E1510;--paper:#2A1F17;--oat:#2E3524;--ink:#F3EBDC;--soft:#CDBFA9;--walnut:#D8B896;--accent:#B5C98F;--matcha:#8DA26B;--line:#43362A;--on:#1E1510}}
+ html{scroll-padding-top:76px;scroll-behavior:smooth}
+@@ -51,6 +51,17 @@ nav .btn{min-height:44px;padding:0 16px;margin-left:6px}
+ .tag{color:var(--accent);font-weight:700;font-size:.95rem}
+ .cbody p{margin:0;color:var(--soft)}
+ .hl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 0}.hl li{background:var(--oat);color:var(--accent);border-radius:999px;padding:3px 13px;font-size:.88rem;font-weight:700}
++.card.big{border:3px solid var(--walnut);border-radius:24px;box-shadow:12px 12px 0 var(--matcha)}
++.card.big:hover{transform:translateY(-2px);box-shadow:14px 14px 0 var(--matcha)}
++.card.big .cover{min-height:380px;padding:clamp(28px,4vw,48px)}
++.card.big .cover b{font-size:clamp(2.1rem,4.6vw,3.5rem);max-width:12ch}
++.card.big .cbody{padding:clamp(26px,4vw,44px);gap:12px}
++.card.big h3{font-size:clamp(1.7rem,3vw,2.3rem)}
++.card.big .tag{align-self:flex-start;background:var(--walnut);color:var(--on);border-radius:999px;padding:3px 14px;font-size:.9rem}
++.facts{display:grid;grid-template-columns:repeat(3,auto);gap:12px 28px;justify-content:start;margin:8px 0 4px}
++.facts dt{color:var(--soft);font-size:.92rem}.facts dd{margin:2px 0 0;font-weight:700}
++.cbody .kh{color:var(--ink);font-weight:700;margin-top:6px}
++.contrib{margin:0;padding-left:1.2em;color:var(--soft)}.contrib li{margin-bottom:.3em}
+ .more{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+ .exp,.about{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,64px)}
+ .job{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,40px)}
+@@ -81,7 +92,8 @@ footer{padding:28px 0 40px;color:var(--soft);font-size:.95rem;border-top:1px sol
+ .body h2{font-size:1.4rem}
+ .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px}
+ @media(max-width:900px){.portrait{justify-self:start;max-width:320px;margin-right:14px}.hgrid,.exp,.about,.body .row{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}.card.big{flex-direction:column}.card.big .cover{min-height:220px}}
+-@media(max-width:720px){.menu{display:inline-flex;align-items:center;justify-content:center}
++@media(max-width:720px){.facts{grid-template-columns:1fr}.card.big .cover{min-height:240px}
++.menu{display:inline-flex;align-items:center;justify-content:center}
+ nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 20px 16px;gap:0}
+ nav ul.open{display:flex}nav .btn{margin:8px 0 0}
+ .grid,.certs,.skills{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}}
+diff --git a/punam-portfolio-nextjs/app/page.js b/punam-portfolio-nextjs/app/page.js
+index e6d6665..582909c 100644
+--- a/punam-portfolio-nextjs/app/page.js
++++ b/punam-portfolio-nextjs/app/page.js
+@@ -13,7 +13,7 @@ export default function Home() {
+           <h1>{hero.title.split(' | ').map((t, i) => (i ? [<span key="s" className="pipe" aria-hidden="true"> | </span>, t] : t)).flat()}</h1>
+           <p className="lead">{hero.text}</p>
+           <div className="cta">
+-            <a className="btn p" href="/projects/scratchly-crm-dashboard">View Scratchly case study</a>
++            <a className="btn p" href={hero.cta.href} target="_blank" rel="noopener noreferrer">{hero.cta.label}</a>
+             <a className="btn s" href={site.resume.file} download={site.resume.downloadName}>Download resume</a>
+           </div>
+         </div>
+diff --git a/punam-portfolio-nextjs/components/ProjectCard.js b/punam-portfolio-nextjs/components/ProjectCard.js
+index f7a9891..b582610 100644
+--- a/punam-portfolio-nextjs/components/ProjectCard.js
++++ b/punam-portfolio-nextjs/components/ProjectCard.js
+@@ -2,13 +2,23 @@ import Link from 'next/link';
+ 
+ export default function ProjectCard({ p, featured }) {
+   const cls = 'card' + (featured ? ' big' : '');
++  // The featured card also shows role details and key contributions when the project has them.
++  const rich = featured && p.meta && p.contributions;
+   const inner = (
+     <>
+-      <div className="cover"><b>{p.title}</b>{p.chips && <ul className="chips">{p.chips.slice(0, 6).map((c) => <li key={c}>{c}</li>)}</ul>}</div>
++      <div className="cover"><b>{(featured && p.coverTitle) || p.title}</b>{p.chips && <ul className="chips">{p.chips.slice(0, 6).map((c) => <li key={c}>{c}</li>)}</ul>}</div>
+       <div className="cbody">
+         <span className="tag">{p.tag}</span>
+         <h3>{p.title}</h3>
+         <p>{p.card}</p>
++        {featured && p.detail && <p>{p.detail}</p>}
++        {rich && (
++          <>
++            <dl className="facts">{p.meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
++            <p className="kh">Key design contributions</p>
++            <ul className="contrib">{p.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
++          </>
++        )}
+         {p.highlights && <ul className="hl" aria-label="Project focus">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
+         <span className="more">{p.cta || 'Read case study'}{p.url ? ' ↗' : ''}</span>
+       </div>
+diff --git a/punam-portfolio-nextjs/content/site.js b/punam-portfolio-nextjs/content/site.js
+index b440b60..8608b49 100644
+--- a/punam-portfolio-nextjs/content/site.js
++++ b/punam-portfolio-nextjs/content/site.js
+@@ -2,10 +2,12 @@
+ // ALL EDITABLE TEXT LIVES HERE. Change the words, save, commit: the site
+ // updates. The resume is NOT edited here: replace public/resume.pdf.
+ // ======================================================================
++const HAATHKATHA_URL = 'https://haathkatha-product-design-case-stud.vercel.app/';
++
+ export const site = {
+   name: 'Punam Sarkar',
+   title: 'Punam Sarkar — UI/UX Designer | Product Designer',
+-  description: 'UI/UX Designer and Product Designer designing CRM, dashboard and product interfaces, with experience at Scratchly and a product design case study, EarthPulse AI. Open to UI/UX Designer and Product Designer roles.',
++  description: 'UI/UX Designer and Product Designer designing CRM, dashboard and product interfaces, with a featured product design case study, HaathKatha, a second case study, EarthPulse AI, and experience at Scratchly. Open to UI/UX Designer and Product Designer roles.',
+   email: 'sarkarpunam56789@gmail.com',
+   linkedin: 'https://linkedin.com/in/punamsarkar',
+   behance: 'https://behance.net/punamsarkar3',
+@@ -19,6 +21,7 @@ export const site = {
+     photo: { src: '/images/punam-profile.jpg', alt: 'Portrait of Punam Sarkar', w: 900, h: 1200 },
+     photoCaption: 'Punam Sarkar',
+     photoRole: 'UI/UX Designer | Product Designer',
++    cta: { label: 'View HaathKatha Project', href: HAATHKATHA_URL },
+   },
+ 
+   about: {
+@@ -60,6 +63,28 @@ export const site = {
+   // to that project’s "images" list. An empty list is hidden automatically.
+   // ---------------------------------------------------------------
+   projects: [
++    {
++      slug: 'haathkatha', external: true,
++      title: 'HaathKatha', coverTitle: 'Every hand has a story.', tag: 'Featured case study · Product design',
++      url: HAATHKATHA_URL, cta: 'Read the case study',
++      card: 'A platform connecting traditional Indian artisans with customers, preserving Indian crafts and cultural stories.',
++      detail: 'A digital marketplace concept focused on cultural preservation, artisan visibility and accessible online selling.',
++      meta: [['Role', 'Product Designer'], ['Type', 'Self-initiated case study'], ['Timeline', 'Nov 2026 (1 week)']],
++      contributions: [
++        'Designed two experiences: one for customers and one for artisans',
++        'Product discovery and artisan profiles for customers',
++        'Product management and enquiry workflows for artisans',
++      ],
++      chips: ['Product discovery', 'Artisan profiles', 'Product management', 'Enquiry workflows'],
++    },
++    {
++      slug: 'earthpulse-ai', external: true,
++      title: 'EarthPulse AI — Product Design Case Study', tag: 'Product design case study · Web platform',
++      url: 'https://earthpulse-ai-product-design-case-s-psi.vercel.app/', cta: 'View case study',
++      card: 'An India-first sustainability platform designed to help individuals understand and improve their environmental impact through carbon, water and waste tracking, personalized insights and sustainable actions.',
++      chips: ['Carbon tracking', 'Water tracking', 'Waste tracking', 'Personalized insights', 'Sustainable actions'],
++      highlights: ['Product design', 'UX thinking', 'Problem-solving'],
++    },
+     {
+       slug: 'scratchly-crm-dashboard', title: 'Scratchly CRM & Dashboard', tag: 'Live project · Web app',
+       url: 'https://www.scratchlycrm.app/', cta: 'View live project',
+@@ -79,14 +104,12 @@ export const site = {
+         ['What I learned', 'Working from real product requirements taught me to balance user needs with business goals.'],
+       ],
+     },
+-    {
+-      slug: 'earthpulse-ai', external: true,
+-      title: 'EarthPulse AI — Product Design Case Study', tag: 'Product design case study · Web platform',
+-      url: 'https://earthpulse-ai-product-design-case-s-psi.vercel.app/', cta: 'View case study',
+-      card: 'An India-first sustainability platform designed to help individuals understand and improve their environmental impact through carbon, water and waste tracking, personalized insights and sustainable actions.',
+-      chips: ['Carbon tracking', 'Water tracking', 'Waste tracking', 'Personalized insights', 'Sustainable actions'],
+-      highlights: ['Product design', 'UX thinking', 'Problem-solving'],
+-    },
++  ],
++};
++
++// Not shown on the site. To bring Daily Habit Journal back, move this object into the
++// "projects" list above.
++export const archivedProjects = [
+     {
+       slug: 'daily-habit-journal', title: 'Daily Habit Journal', tag: 'Self-initiated concept · Mobile app',
+       card: 'A lightweight habit tracker and journal designed so daily logging feels simple and motivating.',
+@@ -102,5 +125,4 @@ export const site = {
+         ['Outcome', 'A mobile journaling and habit-tracking experience that combines daily reflection, goal tracking and progress visualization in a way that feels intuitive and rewarding to use.'],
+       ],
+     },
+-  ],
+-};
++];
