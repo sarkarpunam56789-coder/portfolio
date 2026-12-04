@@ -2,10 +2,12 @@
 // ALL EDITABLE TEXT LIVES HERE. Change the words, save, commit: the site
 // updates. The resume is NOT edited here: replace public/resume.pdf.
 // ======================================================================
+const HAATHKATHA_URL = 'https://haathkatha-product-design-case-stud.vercel.app/';
+
 export const site = {
   name: 'Punam Sarkar',
   title: 'Punam Sarkar — UI/UX Designer | Product Designer',
-  description: 'UI/UX Designer and Product Designer designing CRM, dashboard and product interfaces, with experience at Scratchly and a product design case study, EarthPulse AI. Open to UI/UX Designer and Product Designer roles.',
+  description: 'UI/UX Designer and Product Designer designing CRM, dashboard and product interfaces, with a featured product design case study, HaathKatha, a second case study, EarthPulse AI, and experience at Scratchly. Open to UI/UX Designer and Product Designer roles.',
   email: 'sarkarpunam56789@gmail.com',
   linkedin: 'https://linkedin.com/in/punamsarkar',
   behance: 'https://behance.net/punamsarkar3',
@@ -19,6 +21,7 @@ export const site = {
     photo: { src: '/images/punam-profile.jpg', alt: 'Portrait of Punam Sarkar', w: 900, h: 1200 },
     photoCaption: 'Punam Sarkar',
     photoRole: 'UI/UX Designer | Product Designer',
+    cta: { label: 'View HaathKatha Project', href: HAATHKATHA_URL },
   },
 
   about: {
@@ -61,6 +64,28 @@ export const site = {
   // ---------------------------------------------------------------
   projects: [
     {
+      slug: 'haathkatha', external: true,
+      title: 'HaathKatha', coverTitle: 'Every hand has a story.', tag: 'Featured case study · Product design',
+      url: HAATHKATHA_URL, cta: 'Read the case study',
+      card: 'A platform connecting traditional Indian artisans with customers, preserving Indian crafts and cultural stories.',
+      detail: 'A digital marketplace concept focused on cultural preservation, artisan visibility and accessible online selling.',
+      meta: [['Role', 'Product Designer'], ['Type', 'Self-initiated case study'], ['Timeline', 'Nov 2026 (1 week)']],
+      contributions: [
+        'Designed two experiences: one for customers and one for artisans',
+        'Product discovery and artisan profiles for customers',
+        'Product management and enquiry workflows for artisans',
+      ],
+      chips: ['Product discovery', 'Artisan profiles', 'Product management', 'Enquiry workflows'],
+    },
+    {
+      slug: 'earthpulse-ai', external: true,
+      title: 'EarthPulse AI — Product Design Case Study', tag: 'Product design case study · Web platform',
+      url: 'https://earthpulse-ai-product-design-case-s-psi.vercel.app/', cta: 'View case study',
+      card: 'An India-first sustainability platform designed to help individuals understand and improve their environmental impact through carbon, water and waste tracking, personalized insights and sustainable actions.',
+      chips: ['Carbon tracking', 'Water tracking', 'Waste tracking', 'Personalized insights', 'Sustainable actions'],
+      highlights: ['Product design', 'UX thinking', 'Problem-solving'],
+    },
+    {
       slug: 'scratchly-crm-dashboard', title: 'Scratchly CRM & Dashboard', tag: 'Live project · Web app',
       url: 'https://www.scratchlycrm.app/', cta: 'View live project',
       card: 'Screens and flows for Leads, Deals, Activities, Messages, Reports, Team workflows and inventory management, designed during my 3-month internship.',
@@ -79,14 +104,12 @@ export const site = {
         ['What I learned', 'Working from real product requirements taught me to balance user needs with business goals.'],
       ],
     },
-    {
-      slug: 'earthpulse-ai', external: true,
-      title: 'EarthPulse AI — Product Design Case Study', tag: 'Product design case study · Web platform',
-      url: 'https://earthpulse-ai-product-design-case-s-psi.vercel.app/', cta: 'View case study',
-      card: 'An India-first sustainability platform designed to help individuals understand and improve their environmental impact through carbon, water and waste tracking, personalized insights and sustainable actions.',
-      chips: ['Carbon tracking', 'Water tracking', 'Waste tracking', 'Personalized insights', 'Sustainable actions'],
-      highlights: ['Product design', 'UX thinking', 'Problem-solving'],
-    },
+  ],
+};
+
+// Not shown on the site. To bring Daily Habit Journal back, move this object into the
+// "projects" list above.
+export const archivedProjects = [
     {
       slug: 'daily-habit-journal', title: 'Daily Habit Journal', tag: 'Self-initiated concept · Mobile app',
       card: 'A lightweight habit tracker and journal designed so daily logging feels simple and motivating.',
@@ -102,5 +125,4 @@ export const site = {
         ['Outcome', 'A mobile journaling and habit-tracking experience that combines daily reflection, goal tracking and progress visualization in a way that feels intuitive and rewarding to use.'],
       ],
     },
-  ],
-};
+];

@@ -13,7 +13,7 @@ export default function Home() {
           <h1>{hero.title.split(' | ').map((t, i) => (i ? [<span key="s" className="pipe" aria-hidden="true"> | </span>, t] : t)).flat()}</h1>
           <p className="lead">{hero.text}</p>
           <div className="cta">
-            <a className="btn p" href="/projects/scratchly-crm-dashboard">View Scratchly case study</a>
+            <a className="btn p" href={hero.cta.href} target="_blank" rel="noopener noreferrer">{hero.cta.label}</a>
             <a className="btn s" href={site.resume.file} download={site.resume.downloadName}>Download resume</a>
           </div>
         </div>
